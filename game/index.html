@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Harbors — Spot the Difference</title>
+<meta name="description" content="A spot-the-difference voyage through six hand-drawn twin scenes. Find every difference before the tide clock runs out.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twin Harbors</h1>
+        <p>Spot the difference &middot; six twin scenes</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="soundBtn" class="chip-btn" type="button" aria-pressed="true">Sound on</button>
+      <button id="helpBtn" class="chip-btn" type="button">How to play</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="Game status">
+    <div class="hud-card level-card">
+      <span class="hud-label">Scene</span>
+      <strong id="levelName">1 · Dawn Harbor</strong>
+      <div id="levelDots" class="level-dots" role="group" aria-label="Choose a scene"></div>
+    </div>
+    <div class="hud-card remain-card">
+      <span class="hud-label">Differences left</span>
+      <strong><span id="remainCount">7</span><small id="remainTotal"> / 7</small></strong>
+      <div id="foundPips" class="found-pips" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="scoreVal">0</strong>
+      <small id="streakVal">Streak ×1</small>
+    </div>
+    <div class="hud-card timer-card">
+      <span class="hud-label">Tide clock</span>
+      <strong id="timerVal">2:30</strong>
+      <div class="timer-track"><div id="timerBar"></div></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Mistakes</span>
+      <strong id="mistakeVal">0</strong>
+      <small>−5s each</small>
+    </div>
+    <div class="hud-actions">
+      <button id="hintBtn" class="action-btn hint" type="button">Hint <span id="hintCount">3</span></button>
+      <button id="pauseBtn" class="action-btn" type="button">Pause</button>
+      <button id="restartBtn" class="action-btn" type="button">Restart</button>
+    </div>
+  </section>
+
+  <p id="toast" class="toast" role="status">Click a difference in either picture. Found differences are ringed in both.</p>
+
+  <main class="panels">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag original">Original</span><span class="panel-note">study this one</span></figcaption>
+      <div class="panel-frame">
+        <canvas id="panelA" width="800" height="560" tabindex="0" role="application"
+          aria-label="Original picture. Click a difference, or use arrow keys to move the crosshair and Enter to mark it."></canvas>
+      </div>
+    </figure>
+    <div class="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag twin">Twin</span><span class="panel-note">something changed…</span></figcaption>
+      <div class="panel-frame">
+        <canvas id="panelB" width="800" height="560" tabindex="0" role="application"
+          aria-label="Twin picture. Click a difference, or use arrow keys to move the crosshair and Enter to mark it."></canvas>
+      </div>
+    </figure>
+  </main>
+
+  <footer class="footbar">
+    <span>Mouse / touch: click either panel</span>
+    <span>Keyboard: arrows + Enter</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>R</kbd> restart</span>
+    <span id="bestVal" class="best"></span>
+  </footer>
+</div>
+
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+  <div class="overlay-card">
+    <p id="overlayKicker" class="overlay-kicker">Twin Harbors</p>
+    <h2 id="overlayTitle">Ready?</h2>
+    <div id="overlayBody" class="overlay-body"></div>
+    <div id="overlayStars" class="overlay-stars" aria-hidden="true"></div>
+    <div class="overlay-actions">
+      <button id="overlayPrimary" class="big-btn" type="button">Start</button>
+      <button id="overlaySecondary" class="big-btn ghost hidden" type="button">Replay scene</button>
+    </div>
+  </div>
+</div>
+
+<p id="liveRegion" class="sr-only" aria-live="polite"></p>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
